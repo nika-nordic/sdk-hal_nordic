@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, Nordic Semiconductor ASA
+ * Copyright (c) 2025 - 2026, Nordic Semiconductor ASA
  * All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -533,6 +533,11 @@ void nrfx_gppi_group_channel_free(uint32_t node_id, uint8_t channel)
 int nrfx_gppi_conn_alloc(uint32_t eep, uint32_t tep, nrfx_gppi_handle_t * p_handle)
 {
     int rv;
+
+    if ((nrfx_gppi_ep_channel_get(eep) >= 0) || (nrfx_gppi_ep_channel_get(tep) >= 0))
+    {
+        return -EINVAL;
+    }
 
     rv = nrfx_gppi_domain_conn_alloc(nrfx_gppi_domain_id_get(eep),
                                      nrfx_gppi_domain_id_get(tep), p_handle);

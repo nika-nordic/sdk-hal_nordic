@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, Nordic Semiconductor ASA
+ * Copyright (c) 2025 - 2026, Nordic Semiconductor ASA
  * All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -211,6 +211,7 @@ int nrfx_gppi_ep_to_ch_attach(uint32_t ep, uint8_t channel);
  *
  * @retval 0       Successful connection allocation.
  * @retval -ENOMEM There is not enough resources to allocate the connection.
+ * @retval -EINVAL @p eep or @p tep is already configured to be used by the DPPI.
  */
 int nrfx_gppi_conn_alloc(uint32_t eep, uint32_t tep, nrfx_gppi_handle_t * p_handle);
 
